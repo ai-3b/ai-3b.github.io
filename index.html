@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="AI-3B — Human Ideas. AI Systems. A Brighter Tomorrow. An AI ecosystem that builds AI Products, empowers AI Workers and designs AI Systems, based in Ho Chi Minh City, Vietnam." />
+    <link rel="icon" href="assets/logo-icon.webp" />
+    <title>AI-3B — Human Ideas. AI Systems. A Brighter Tomorrow.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #0B0F1A;
+        --bg-2: #0E1424;
+        --surface: #121A2E;
+        --surface-2: #16203A;
+        --ink: #F2F5FC;
+        --ink-2: #B9C2D9;
+        --ink-3: #7E89A6;
+        --line: #232E4A;
+        --purple: #7B3DFF;
+        --purple-soft: #A78BFA;
+        --blue: #0066FF;
+        --blue-soft: #5EA0FF;
+        --pink: #FF3EB5;
+        --cyan: #00E5FF;
+        --amber-bg: #221B07;
+        --amber-line: #6B5C1E;
+        --amber-ink: #ECD28A;
+        --radius: 14px;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      body {
+        margin: 0;
+        font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.6;
+        font-size: 16.5px;
+      }
+      img { max-width: 100%; display: block; }
+      a { color: var(--purple-soft); }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+
+      /* ---------- Draft ribbon (review only, not part of the live site) ---------- */
+      .ribbon { background: var(--amber-bg); border-bottom: 1px solid var(--amber-line); color: var(--amber-ink); font-size: 13.5px; }
+      .ribbon .wrap { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; padding-top: 8px; padding-bottom: 8px; }
+      .ribbon strong { font-weight: 700; letter-spacing: .02em; }
+      .ribbon a { color: inherit; font-weight: 600; min-height: 32px; display: inline-flex; align-items: center; }
+
+      /* ---------- Site header ---------- */
+      .site-header {
+        position: sticky; top: 0; z-index: 20;
+        background: rgba(11, 15, 26, .88);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .site-header .wrap { display: flex; align-items: center; gap: 14px; min-height: 64px; }
+      .brandmark { display: flex; align-items: center; gap: 11px; text-decoration: none; color: var(--ink); }
+      .brandmark img { width: 38px; height: 38px; border-radius: 10px; }
+      .brandmark .bt { line-height: 1.15; }
+      .brandmark .bt b { display: block; font-size: 19px; font-weight: 800; letter-spacing: .01em; }
+      .brandmark .bt span { display: block; font-size: 8.5px; font-weight: 600; letter-spacing: .24em; color: var(--ink-3); }
+      .site-nav { display: flex; gap: 2px; margin-left: auto; flex-wrap: wrap; }
+      .site-nav a {
+        color: var(--ink-2); text-decoration: none; font-size: 15px; font-weight: 500;
+        padding: 8px 11px; border-radius: 8px; min-height: 38px; display: inline-flex; align-items: center;
+      }
+      .site-nav a:hover { color: var(--ink); background: var(--surface); }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        min-height: 44px; padding: 10px 20px; border-radius: 10px;
+        font-weight: 600; font-size: 15.5px; text-decoration: none; border: 1px solid transparent;
+        cursor: pointer; font-family: inherit;
+      }
+      .btn-primary { background: var(--purple); color: #fff; }
+      .btn-primary:hover { background: #8F56FF; }
+      .btn-ghost { border-color: var(--line); color: var(--ink); background: transparent; }
+      .btn-ghost:hover { border-color: var(--ink-3); }
+      .header-cta { margin-left: 6px; min-height: 40px; padding: 8px 16px; }
+
+      /* ---------- Hero ---------- */
+      .hero { background: radial-gradient(1100px 480px at 78% -10%, rgba(123, 61, 255, .22), transparent 60%), radial-gradient(800px 400px at 8% 0%, rgba(0, 102, 255, .14), transparent 55%), var(--bg); }
+      .hero-inner { padding-top: 62px; }
+      .hero-kicker { display: flex; align-items: center; gap: 12px; font-size: 12.5px; font-weight: 600; letter-spacing: .22em; color: var(--purple-soft); margin: 0 0 20px; }
+      .hero-kicker::before { content: ""; width: 34px; height: 3px; border-radius: 2px; background: var(--purple); }
+      .hero h1 { font-size: clamp(36px, 5.6vw, 58px); line-height: 1.08; letter-spacing: -.02em; margin: 0 0 18px; max-width: 16ch; font-weight: 800; }
+      .hero h1 em { font-style: normal; color: var(--purple-soft); }
+      .hero-sub { font-size: 18.5px; color: var(--ink-2); max-width: 64ch; margin: 0 0 14px; }
+      .hero-tag { font-size: 15px; font-weight: 600; letter-spacing: .04em; color: var(--ink); margin: 0 0 28px; }
+      .hero-tag span { color: var(--cyan); }
+      .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 38px; }
+      .hero-img { border-radius: 16px 16px 0 0; overflow: hidden; border: 1px solid var(--line); border-bottom: none; }
+      .hero-img img { width: 100%; height: auto; }
+      .fact-strip { border-top: 1px solid var(--line); background: var(--bg-2); }
+      .fact-strip .wrap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; padding: 0 20px; }
+      .fact { padding: 18px 16px 20px; border-left: 1px solid var(--line); }
+      .fact:first-child { border-left: none; padding-left: 0; }
+      .fact b { display: block; font-size: 16.5px; font-weight: 700; color: var(--ink); }
+      .fact span { font-size: 13.5px; color: var(--ink-3); }
+
+      /* ---------- Sections ---------- */
+      section.block { padding: 72px 0; }
+      section.block.alt { background: var(--bg-2); }
+      .sec-head { max-width: 68ch; margin-bottom: 38px; }
+      .sec-head h2 { font-size: clamp(26px, 3.6vw, 36px); line-height: 1.2; letter-spacing: -.015em; margin: 0 0 12px; font-weight: 800; }
+      .sec-head p { color: var(--ink-2); margin: 0; font-size: 17px; }
+      .label { font-size: 12.5px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--purple-soft); margin: 0 0 12px; }
+
+      /* Ecosystem pillars */
+      .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+      .pillar { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 24px; }
+      .pillar .chip { width: 46px; height: 46px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; background: color-mix(in srgb, var(--pc) 16%, transparent); color: var(--pc); }
+      .pillar h3 { margin: 0 0 4px; font-size: 20px; font-weight: 700; }
+      .pillar .tag { margin: 0 0 12px; font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--pc); }
+      .pillar p { margin: 0; color: var(--ink-2); font-size: 15.5px; }
+      .pillar .today { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); font-size: 14px; color: var(--ink-3); }
+      .pillar .today b { color: var(--ink-2); font-weight: 600; }
+
+      /* Product family */
+      .family { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+      .fam { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+      .fam .chip { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; background: color-mix(in srgb, var(--pc) 16%, transparent); color: var(--pc); }
+      .fam h3 { margin: 0 0 2px; font-size: 17px; font-weight: 700; }
+      .fam .layer { font-size: 11.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--pc); margin: 0 0 8px; }
+      .fam p { margin: 0; font-size: 14px; color: var(--ink-2); }
+
+      /* Spotlight products */
+      .products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+      .product { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+      .product img { aspect-ratio: 3 / 2; object-fit: cover; width: 100%; }
+      .product-body { padding: 22px 22px 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+      .product .layer { font-size: 11.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--pc, var(--purple-soft)); margin: 0; }
+      .product h3 { margin: 0; font-size: 20px; letter-spacing: -.01em; }
+      .product h3 .vn { display: block; font-size: 13.5px; font-weight: 500; color: var(--ink-3); margin-top: 2px; letter-spacing: 0; }
+      .product p { margin: 0; color: var(--ink-2); font-size: 15.5px; }
+      .product ul { margin: 4px 0 0; padding: 0; list-style: none; }
+      .product li { font-size: 14.5px; color: var(--ink-2); padding: 5px 0 5px 20px; position: relative; border-top: 1px dashed var(--line); }
+      .product li::before { content: ""; position: absolute; left: 2px; top: 13px; width: 7px; height: 7px; border-radius: 2px; background: var(--pc, var(--purple)); }
+
+      .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+      .step { border-top: 3px solid var(--purple); padding-top: 16px; }
+      .step .num { font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--purple-soft); letter-spacing: .1em; }
+      .step h3 { margin: 6px 0 8px; font-size: 18px; }
+      .step p { margin: 0; color: var(--ink-2); font-size: 15px; }
+
+      .tech-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 26px; }
+      .tech { display: flex; gap: 12px; align-items: flex-start; padding: 14px 0; border-top: 1px solid var(--line); color: var(--purple-soft); }
+      .tech svg { flex: none; margin-top: 3px; }
+      .tech b { display: block; font-size: 15.5px; color: var(--ink); }
+      .tech span { font-size: 14px; color: var(--ink-3); }
+
+      .gpu-band { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 40px; display: grid; grid-template-columns: 1.25fr 1fr; gap: 34px; align-items: center; }
+      .gpu-band h2 { font-size: clamp(24px, 3vw, 32px); margin: 0 0 12px; line-height: 1.25; font-weight: 800; letter-spacing: -.01em; }
+      .gpu-band p { color: var(--ink-2); margin: 0; }
+      .gpu-list { list-style: none; margin: 0; padding: 0; }
+      .gpu-list li { padding: 11px 0; border-top: 1px solid var(--line); font-size: 15.5px; display: flex; justify-content: space-between; gap: 14px; }
+      .gpu-list li:first-child { border-top: none; }
+      .gpu-list .mono { color: var(--cyan); font-size: 13.5px; white-space: nowrap; }
+
+      .company-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: start; }
+      .company-grid p { color: var(--ink-2); margin: 0 0 16px; }
+      .pvm { margin-top: 22px; display: grid; gap: 0; }
+      .pvm div { padding: 13px 0; border-top: 1px solid var(--line); }
+      .pvm b { display: block; font-size: 12.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--purple-soft); margin-bottom: 3px; }
+      .pvm span { font-size: 16px; color: var(--ink); }
+      .promise-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
+      .promise-card h3 { margin: 0 0 8px; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--purple-soft); }
+      .promise-card .big { font-size: 23px; font-weight: 800; line-height: 1.35; margin: 0 0 18px; letter-spacing: -.01em; }
+      .values { display: flex; flex-wrap: wrap; gap: 8px; }
+      .values span { font-size: 13.5px; font-weight: 500; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink-2); background: var(--bg-2); }
+
+      .contact-band { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+      .contact-card { border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; background: var(--surface); }
+      .contact-card h3 { margin: 0 0 6px; font-size: 18px; }
+      .contact-card p { margin: 0 0 14px; color: var(--ink-2); font-size: 15px; }
+      .contact-card a.mail { font-size: 18px; font-weight: 600; text-decoration: none; display: inline-flex; min-height: 40px; align-items: center; color: var(--purple-soft); }
+      .contact-card a.mail:hover { text-decoration: underline; }
+
+      /* ---------- Site footer ---------- */
+      .site-footer { background: var(--bg-2); border-top: 1px solid var(--line); color: var(--ink-2); padding: 46px 0 40px; font-size: 14.5px; }
+      .site-footer .cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 34px; margin-bottom: 30px; }
+      .site-footer h4 { color: var(--ink); font-size: 13px; margin: 0 0 10px; letter-spacing: .1em; }
+      .site-footer ul { list-style: none; margin: 0; padding: 0; }
+      .site-footer li { margin: 4px 0; }
+      .site-footer a { color: var(--ink-2); text-decoration: none; display: inline-flex; min-height: 32px; align-items: center; }
+      .site-footer a:hover { color: var(--ink); }
+      .legal-line { border-top: 1px solid var(--line); padding-top: 20px; font-size: 13.5px; line-height: 1.7; color: var(--ink-3); }
+
+      /* ---------- Draft kit (for James, not part of the live site) ---------- */
+      .kit { border-top: 4px solid var(--amber-line); background: var(--amber-bg); color: #F2EAD2; padding: 64px 0 76px; }
+      .kit h2 { font-size: clamp(25px, 3.4vw, 34px); margin: 0 0 10px; font-weight: 800; letter-spacing: -.01em; }
+      .kit .intro { max-width: 70ch; margin: 0 0 34px; opacity: .85; }
+      .kit .label { color: var(--amber-ink); }
+      .kit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
+      .kit-card { background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+      .kit-card.wide { grid-column: 1 / -1; }
+      .kit-card h3 { margin: 0 0 6px; font-size: 18px; }
+      .kit-card > p { margin: 0 0 14px; color: var(--ink-2); font-size: 15px; }
+      .task { display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); align-items: flex-start; }
+      .task:first-of-type { border-top: none; }
+      .badge { flex: none; font-family: "IBM Plex Mono", monospace; font-size: 11.5px; font-weight: 500; letter-spacing: .06em; padding: 3px 9px; border-radius: 999px; margin-top: 2px; }
+      .badge.done { background: #2C3D16; color: #B7DD85; }
+      .badge.todo { background: #40330F; color: #F2C96B; }
+      .badge.blocked { background: #431D1D; color: #F2A3A3; }
+      .task b { display: block; font-size: 15.5px; }
+      .task p { margin: 2px 0 0; font-size: 14.5px; color: var(--ink-2); }
+      .field { border-top: 1px solid var(--line); padding: 14px 0; }
+      .field:first-of-type { border-top: none; }
+      .field-head { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+      .field-head b { font-size: 14px; font-family: "IBM Plex Mono", monospace; font-weight: 500; color: var(--ink-3); }
+      .copy-btn {
+        margin-left: auto; min-height: 36px; padding: 6px 14px; border-radius: 8px; cursor: pointer;
+        border: 1px solid var(--line); background: var(--bg-2); color: var(--ink);
+        font-family: inherit; font-size: 13.5px; font-weight: 600;
+      }
+      .copy-btn:hover { border-color: var(--ink-3); }
+      .field p { margin: 0; font-size: 15.5px; }
+      .field p.long { font-size: 15px; color: var(--ink-2); }
+      .kit-note { font-size: 14px; opacity: .85; margin-top: 22px; max-width: 75ch; }
+
+      @media (max-width: 900px) {
+        .pillars, .products, .tech-grid { grid-template-columns: 1fr 1fr; }
+        .family { grid-template-columns: 1fr 1fr; }
+        .steps { grid-template-columns: 1fr 1fr; }
+        .fact-strip .wrap { grid-template-columns: 1fr 1fr; }
+        .fact { border-left: none; padding-left: 0; }
+        .gpu-band, .company-grid, .contact-band, .kit-grid { grid-template-columns: 1fr; }
+        .site-footer .cols { grid-template-columns: 1fr 1fr; }
+      }
+      @media (max-width: 560px) {
+        .pillars, .products, .steps, .tech-grid, .family { grid-template-columns: 1fr; }
+        section.block { padding: 52px 0; }
+        .hero-inner { padding-top: 44px; }
+        .site-nav a { padding: 8px 7px; font-size: 14px; }
+        .header-cta { display: none; }
+        .brandmark .bt span { display: none; }
+        .gpu-band { padding: 28px 22px; }
+        .site-footer .cols { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ===== The website itself (English, as reviewers will see it) ===== -->
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brandmark" href="#top">
+          <img src="assets/logo-icon.webp" alt="AI-3B logo" width="190" height="188" />
+          <span class="bt"><b>AI-3B</b><span>AI FOR A BETTER TOMORROW</span></span>
+        </a>
+        <nav class="site-nav" aria-label="Main">
+          <a href="#ecosystem">Ecosystem</a>
+          <a href="#products">Products</a>
+          <a href="#platform">Platform</a>
+          <a href="#technology">Technology</a>
+          <a href="#company">Company</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <a class="btn btn-primary header-cta" href="mailto:james@ai-3b.com">Get in touch</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <div class="hero">
+        <div class="wrap hero-inner">
+          <p class="hero-kicker">AI FOR A BETTER TOMORROW</p>
+          <h1>From Ideas to <em>Impact</em></h1>
+          <p class="hero-sub">AI-3B is an AI ecosystem that creates real value, empowers people through AI, and builds a better tomorrow. We connect the power of AI with real human needs — turning human ideas into real impact for individuals, businesses and society.</p>
+          <p class="hero-tag">Human Ideas. <span>AI Systems.</span> A Brighter Tomorrow.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#ecosystem">Explore the ecosystem</a>
+            <a class="btn btn-ghost" href="#company">About AI-3B</a>
+          </div>
+          <div class="hero-img">
+            <img src="assets/brand-hero.webp" alt="AI-3B brand artwork from the official brand guideline: a person standing on a cliff at dawn, looking over a future city and the horizon of Earth" width="1950" height="1150" />
+          </div>
+        </div>
+        <div class="fact-strip">
+          <div class="wrap">
+            <div class="fact"><b>3 pillars</b><span>Products · Workers · Systems</span></div>
+            <div class="fact"><b>8 product lines</b><span>One connected AI ecosystem</span></div>
+            <div class="fact"><b>GPU-accelerated</b><span>Inference-heavy AI workloads</span></div>
+            <div class="fact"><b>Ho Chi Minh City</b><span>Vietnam · UTC+7</span></div>
+          </div>
+        </div>
+      </div>
+
+      <section class="block" id="ecosystem">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="label">The Ecosystem · Our Mission</p>
+            <h2>Build AI Products. Empower AI Workers. Design AI Systems.</h2>
+            <p>That is the mission of AI-3B. Three pillars, one ecosystem — built to create positive, long-term impact for people, businesses and society.</p>
+          </div>
+          <div class="pillars">
+            <article class="pillar" style="--pc: var(--purple)">
+              <div class="chip"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></div>
+              <h3>AI-3B Products</h3>
+              <p class="tag">Build Useful AI Products</p>
+              <p>Useful, easy-to-use AI products that solve real problems, create real value, and fit naturally into everyday life and work.</p>
+              <p class="today"><b>Today:</b> Write, Create and Assist — with media creation already in production.</p>
+            </article>
+            <article class="pillar" style="--pc: var(--pink)">
+              <div class="chip"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></div>
+              <h3>AI-3B Workers</h3>
+              <p class="tag">Empower AI Workers</p>
+              <p>AI workers that support and empower people to achieve more — your AI team, always on, working alongside humans rather than replacing them.</p>
+              <p class="today"><b>Today:</b> Content, Research and Marketing Workers run real production workflows with our team.</p>
+            </article>
+            <article class="pillar" style="--pc: var(--blue)">
+              <div class="chip"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg></div>
+              <h3>AI-3B Systems</h3>
+              <p class="tag">Design Scalable AI Systems</p>
+              <p>Scalable AI systems that connect people, AI and data — so every product and every worker creates greater value together.</p>
+              <p class="today"><b>Today:</b> Automation and Data form the shared platform under the whole ecosystem.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="block alt" id="products">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="label">Product Family</p>
+            <h2>Eight product lines, one ecosystem</h2>
+            <p>Every AI-3B product line belongs to one of the three pillars — and runs on the same shared systems, so progress in one lifts all of them.</p>
+          </div>
+          <div class="family">
+            <article class="fam" style="--pc: var(--purple)">
+              <div class="chip"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3Z"/></svg></div>
+              <h3>Write</h3><p class="layer">AI-3B Products</p>
+              <p>AI writing for scripts, documents and long-form content — strong drafts that people refine, not replace.</p>
+            </article>
+            <article class="fam" style="--pc: var(--purple)">
+              <div class="chip"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 9h20M7 5v14M17 5v14"/></svg></div>
+              <h3>Create</h3><p class="layer">AI-3B Products</p>
+              <p>AI creation for images, video and media — home of our AI film production pipeline.</p>
+            </article>
+            <article class="fam" style="--pc: var(--purple)">
+              <div class="chip"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4L12 3Z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"/></svg></div>
+              <h3>Assist</h3><p class="layer">AI-3B Products</p>
+              <p>An everyday AI assistant that helps people get work done faster, with far less effort.</p>
+            </article>
+            <article class="fam" style="--pc: var(--pink)">
+              <div class="chip"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m10 8 6 4-6 4V8Z"/><rect x="2" y="5" width="20" height="14" rx="2"/></svg></div>
+              <h3>Content Worker</h3><p class="layer">AI-3B Workers</p>
+              <p>An AI worker that produces and localizes content end to end — including video dubbing at production scale.</p>
+            </article>
+            <article class="fam" style="--pc: var(--pink)">
+              <div class="chip"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div>
+              <h3>Research Worker</h3><p class="layer">AI-3B Workers</p>
+              <p>An AI worker that searches, reads and synthesizes information into clear, usable findings.</p>
+            </article>
+            <article class="fam" style="--pc: var(--pink)">
+              <div class="chip"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 11 18-6-4 14-6-4-3 5v-6L3 11Z"/><path d="M11 15 21 5"/></svg></div>
+              <h3>Marketing Worker</h3><p class="layer">AI-3B Workers</p>
+              <p>An AI worker that plans, produces and schedules marketing content for real channels.</p>
+            </article>
+            <article class="fam" style="--pc: var(--blue)">
+              <div class="chip"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8 6h7a3 3 0 0 1 3 3v1M16 18H9a3 3 0 0 1-3-3v-1"/></svg></div>
+              <h3>Automation</h3><p class="layer">AI-3B Systems</p>
+              <p>Workflow automation that connects tools, AI models and people into reliable, repeatable pipelines.</p>
+            </article>
+            <article class="fam" style="--pc: var(--blue)">
+              <div class="chip"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div>
+              <h3>Data</h3><p class="layer">AI-3B Systems</p>
+              <p>Data processing, hosting and pipelines that keep every product fed with clean, structured data.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="spotlight">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="label">In Production Today</p>
+            <h2>Media AI, running for real</h2>
+            <p>Our most mature workloads live in media production — original AI films and AI localization, produced end to end on AI-3B systems. Not demos: real episodes and real dubbed releases.</p>
+          </div>
+          <div class="products">
+            <article class="product" style="--pc: var(--purple)">
+              <img src="assets/film.webp" alt="Illustration of the AI film pipeline: storyboard sketches progressing through glowing violet frames into a finished cinematic scene above an editing timeline" width="1920" height="1280" loading="lazy" />
+              <div class="product-body">
+                <p class="layer">Create · AI-3B Products</p>
+                <h3>AI-3B Film Studio <span class="vn">Xưởng Phim AI 3B</span></h3>
+                <p>An end-to-end AI film and video production system. A script goes in; a finished, quality-checked episode comes out — keyframes, generated video segments, assembly and soundtrack handled as one automated pipeline.</p>
+                <ul>
+                  <li>Script-to-screen episode production</li>
+                  <li>Keyframe and video generation orchestration</li>
+                  <li>Automated assembly with crossfades</li>
+                  <li>Per-episode quality gate before delivery</li>
+                </ul>
+              </div>
+            </article>
+            <article class="product" style="--pc: var(--pink)">
+              <img src="assets/localization.webp" alt="Illustration of AI localization: a glowing speech waveform transforming across the scene, with a video player, subtitle lines and studio headphones" width="1920" height="1280" loading="lazy" />
+              <div class="product-body">
+                <p class="layer">Content Worker · AI-3B Workers</p>
+                <h3>AI-3B Localization <span class="vn">Việt Hoá</span></h3>
+                <p>AI dubbing and localization for video. Speech is transcribed, speakers are separated, dialogue is translated and re-voiced in the target language, then re-assembled in sync with the original picture.</p>
+                <ul>
+                  <li>Speech recognition and speaker diarization</li>
+                  <li>Neural translation with pluggable engines</li>
+                  <li>Multi-voice synthesis matched to speakers</li>
+                  <li>Sync, loudness and picture QC on output</li>
+                </ul>
+              </div>
+            </article>
+            <article class="product" style="--pc: var(--blue)">
+              <img src="assets/core.webp" alt="Illustration of the AI-3B Core platform: a central glowing orchestration core connected to vision, speech, language and quality-control nodes" width="1920" height="1280" loading="lazy" />
+              <div class="product-body">
+                <p class="layer">Automation + Data · AI-3B Systems</p>
+                <h3>AI-3B Core <span class="vn">Shared platform</span></h3>
+                <p>The platform underneath the ecosystem: a job orchestrator that never runs the same job twice, a single gateway to every AI engine we use, and a measurement-based quality-control framework.</p>
+                <ul>
+                  <li>Job queue with deduplication and completion events</li>
+                  <li>Unified gateway to generation and analysis engines</li>
+                  <li>Shared configuration and data foundation</li>
+                  <li>Automated QC: picture, audio and face consistency</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="block alt" id="platform">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="label">Platform</p>
+            <h2>How a production flows through AI-3B</h2>
+            <p>The same four stages run whether the job is an original film episode or a localized release — which is why a fix in one product improves all of them.</p>
+          </div>
+          <div class="steps">
+            <div class="step">
+              <span class="num">STEP 01</span>
+              <h3>Brief &amp; script</h3>
+              <p>The job enters the Core orchestrator with its script or source video. Duplicate submissions are detected and merged, so compute is never spent twice on the same work.</p>
+            </div>
+            <div class="step">
+              <span class="num">STEP 02</span>
+              <h3>Generation</h3>
+              <p>AI engines produce the material — keyframes and video segments for films; transcripts, translations and voices for localization — routed through one gateway with shared keys and quotas.</p>
+            </div>
+            <div class="step">
+              <span class="num">STEP 03</span>
+              <h3>Assembly</h3>
+              <p>Segments are joined in order with transitions, soundtrack and subtitles, retimed to the target grid. Failed segments are regenerated individually instead of restarting the job.</p>
+            </div>
+            <div class="step">
+              <span class="num">STEP 04</span>
+              <h3>Quality control</h3>
+              <p>Every output passes a measurement gate — black and frozen frames, loudness, stream integrity, and face-consistency checks — before a completion event marks it delivered.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="technology">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="label">Technology</p>
+            <h2>Built on modern AI, measured like engineering</h2>
+            <p>Our stack combines hosted frontier models with local, open models — chosen per task for quality, cost and control.</p>
+          </div>
+          <div class="tech-grid">
+            <div class="tech">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 9h20M7 5v14M17 5v14"/></svg>
+              <div><b>Generative video &amp; image</b><span>Keyframe and segment generation for film production</span></div>
+            </div>
+            <div class="tech">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+              <div><b>Computer vision</b><span>Face detection and recognition for character-continuity QC</span></div>
+            </div>
+            <div class="tech">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3Z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4"/></svg>
+              <div><b>Speech AI</b><span>Recognition, speaker diarization and multi-voice synthesis</span></div>
+            </div>
+            <div class="tech">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg>
+              <div><b>Neural translation</b><span>Offline and cloud translation engines behind one adapter</span></div>
+            </div>
+            <div class="tech">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9zM4 10h-2M4 14H2M22 10h-2M22 14h-2M10 4V2M14 4V2M10 22v-2M14 22v-2"/></svg>
+              <div><b>GPU-accelerated inference</b><span>Local model serving for vision, speech and translation</span></div>
+            </div>
+            <div class="tech">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 12.5 11 15l4-5"/><circle cx="12" cy="12" r="9.2"/></svg>
+              <div><b>Automated QC</b><span>Frame, loudness and stream measurements on every output</span></div>
+            </div>
+          </div>
+
+          <div class="gpu-band" style="margin-top:44px">
+            <div>
+              <h2>Media AI is inference, all day long</h2>
+              <p>A single film episode means hundreds of generation, vision and speech calls; a single localized title means transcribing, translating and re-voicing every line. Our roadmap moves more of that workload onto our own GPU infrastructure — larger local models, faster QC, and new products on the same Core platform.</p>
+            </div>
+            <ul class="gpu-list">
+              <li><span>Video &amp; image generation</span><span class="mono">INFERENCE</span></li>
+              <li><span>Face &amp; picture quality control</span><span class="mono">VISION</span></li>
+              <li><span>Transcription &amp; voice synthesis</span><span class="mono">SPEECH</span></li>
+              <li><span>Translation at episode scale</span><span class="mono">LANGUAGE</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="block alt" id="company">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="label">Company</p>
+            <h2>Who we are</h2>
+          </div>
+          <div class="company-grid">
+            <div>
+              <p><strong>AI-3B is an AI ecosystem</strong> focused on building useful, accessible and impactful AI products, AI workers and AI systems for people, businesses and society. We are more than technology — a trusted companion that is always human-centric, creating real value and contributing to a better tomorrow.</p>
+              <p>Technology means the most when it serves people. That is why everything we build is practical, simple and open: real solutions for real life and real work, designed to last — not experiments, not hype.</p>
+              <div class="pvm">
+                <div><b>Purpose</b><span>Bring AI into real life, creating practical, meaningful and long-term value for people.</span></div>
+                <div><b>Vision</b><span>To become the most trusted and useful AI ecosystem for everyone.</span></div>
+                <div><b>Mission</b><span>Build AI Products. Empower AI Workers. Design AI Systems.</span></div>
+              </div>
+            </div>
+            <aside class="promise-card" aria-label="Brand promise and core values">
+              <h3>Brand Promise</h3>
+              <p class="big">AI that makes life and work better.</p>
+              <h3 style="margin-top:20px">Core Values</h3>
+              <div class="values">
+                <span>Human-Centric</span><span>Practical</span><span>Simple</span><span>Open</span><span>Continuous</span><span>Better Tomorrow</span>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="contact">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="label">Contact</p>
+            <h2>Talk to AI-3B</h2>
+            <p>For product, partnership and program enquiries, write to us — we reply from Ho Chi Minh City, Vietnam (UTC+7).</p>
+          </div>
+          <div class="contact-band">
+            <div class="contact-card">
+              <h3>James Pham — Founder</h3>
+              <p>Products, partnerships and startup programs.</p>
+              <a class="mail" href="mailto:james@ai-3b.com">james@ai-3b.com</a>
+            </div>
+            <div class="contact-card">
+              <h3>Where we are</h3>
+              <p>AI-3B is based in Ho Chi Minh City, Vietnam, and builds for a global audience — different people, same possibilities.</p>
+              <a class="mail" href="#ecosystem">Explore the ecosystem</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="cols">
+          <div>
+            <a class="brandmark" href="#top">
+              <img src="assets/logo-icon.webp" alt="AI-3B logo" width="190" height="188" />
+              <span class="bt"><b>AI-3B</b><span>AI FOR A BETTER TOMORROW</span></span>
+            </a>
+            <p style="margin:12px 0 0; max-width:36ch">Human Ideas. AI Systems. A Brighter Tomorrow.</p>
+          </div>
+          <div>
+            <h4>ECOSYSTEM</h4>
+            <ul>
+              <li><a href="#ecosystem">AI-3B Products</a></li>
+              <li><a href="#ecosystem">AI-3B Workers</a></li>
+              <li><a href="#ecosystem">AI-3B Systems</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>PRODUCTS</h4>
+            <ul>
+              <li><a href="#products">Write · Create · Assist</a></li>
+              <li><a href="#products">Content · Research · Marketing Worker</a></li>
+              <li><a href="#products">Automation · Data</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>COMPANY</h4>
+            <ul>
+              <li><a href="#company">About</a></li>
+              <li><a href="#technology">Technology</a></li>
+              <li><a href="mailto:james@ai-3b.com">james@ai-3b.com</a></li>
+            </ul>
+          </div>
+        </div>
+        <p class="legal-line">© 2026 AI-3B — AI for a Better Tomorrow. Bolder ideas. Brighter people. Better systems.</p>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var buttons = document.querySelectorAll('.copy-btn');
+        buttons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var target = document.getElementById(btn.getAttribute('data-copy'));
+            if (!target) return;
+            var text = target.textContent.trim();
+            function done() {
+              var old = btn.textContent;
+              btn.textContent = 'Đã chép';
+              setTimeout(function () { btn.textContent = old; }, 1600);
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+            } else { fallback(); }
+            function fallback() {
+              var ta = document.createElement('textarea');
+              ta.value = text;
+              ta.style.position = 'fixed'; ta.style.opacity = '0';
+              document.body.appendChild(ta);
+              ta.select();
+              try { document.execCommand('copy'); } catch (e) {}
+              document.body.removeChild(ta);
+              done();
+            }
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
